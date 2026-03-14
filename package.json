@@ -1,27 +1,43 @@
 {
-  "name": "prompt",
-  "version": "0.1.0",
-  "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "next lint",
+    "preview": "opennextjs-cloudflare build && node fix-windows.js && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && node fix-windows.js && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@lucia-auth/adapter-drizzle": "^1.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.33.0",
+    "framer-motion": "^11.11.11",
+    "lucia": "^3.2.2",
+    "lucide-react": "^0.454.0",
     "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "tailwind-merge": "^2.5.4",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "babel-plugin-react-compiler": "1.0.0",
+    "@opennextjs/cloudflare": "^1.13.1",
+    "@tailwindcss/postcss": "^4.2.1",
+    "@types/node": "^20.17.6",
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "drizzle-kit": "^0.24.2",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "postcss": "^8",
+    "tailwindcss": "^4.2.1",
+    "typescript": "^5",
+    "wrangler": "^4.73.0"
   }
 }

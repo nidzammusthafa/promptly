@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "brand_name": "WhatsApp Tools",
+    "tagline": "Automation Suite for WhatsApp Marketing",
+    "description": "Token desain inti untuk implementasi UI WhatsApp Tools."
+  },
+  "colors": {
+    "light": {
+      "background": "#F5F6FA",
+      "foreground": "#1A1D21",
+      "card": "#FFFFFF",
+      "card_foreground": "#1A1D21",
+      "primary": "#0E4F63",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F1F5F9",
+      "secondary_foreground": "#0E4F63",
+      "muted": "#F1F5F9",
+      "muted_foreground": "#94A3B8",
+      "accent": "#F4F6E3",
+      "accent_foreground": "#0E4F63",
+      "destructive": "#EF4444",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "border": "#E2E8F0"
+    },
+    "dark": {
+      "background": "#050505",
+      "foreground": "#FFFFFF",
+      "card": "#141414",
+      "card_foreground": "#FFFFFF",
+      "primary": "#2563EB",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#1F1F1F",
+      "secondary_foreground": "#FFFFFF",
+      "muted": "#1F1F1F",
+      "muted_foreground": "#888888",
+      "accent": "#111827",
+      "accent_foreground": "#FFFFFF",
+      "destructive": "#DC2626",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "border": "#222222"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "2xl": "32px",
+    "3xl": "48px"
+  },
+  "typography": {
+    "font_family_headings": ["Inter", "sans-serif"],
+    "font_family_body": ["Inter", "sans-serif"],
+    "font_weight_bold": "700",
+    "font_weight_semibold": "600",
+    "font_weight_medium": "500",
+    "font_weight_normal": "400",
+    "sizes": {
+      "page_title": "1.5rem",
+      "section_title": "1.25rem",
+      "card_title": "1.125rem",
+      "body": "0.875rem",
+      "small": "0.75rem"
+    }
+  },
+  "components": {
+    "card": {
+      "padding": "24px",
+      "border_radius": "12px",
+      "shadow": "0 1px 3px 0 rgb(0 0 0 / 0.1)"
+    },
+    "button": {
+      "padding_x": "16px",
+      "padding_y": "8px",
+      "border_radius": "6px"
+    },
+    "table": {
+      "cell_padding_x": "16px",
+      "cell_padding_y": "12px",
+      "header_height": "48px"
+    },
+    "input": {
+      "padding_x": "12px",
+      "padding_y": "8px",
+      "height": "36px",
+      "border_radius": "6px"
+    }
+  },
+  "layout": {
+    "page_padding": "24px",
+    "max_width": "80rem",
+    "section_gap": "32px",
+    "grid_gap": "24px"
+  }
+}
