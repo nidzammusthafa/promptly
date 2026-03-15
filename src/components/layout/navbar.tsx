@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search, Plus, User, LogIn } from "lucide-react";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Navbar({ user }: { user: { username: string } | null }) {
   return (
@@ -25,13 +26,14 @@ export function Navbar({ user }: { user: { username: string } | null }) {
       </div>
 
       <div className="flex items-center gap-4">
+        <ThemeToggle />
         <button aria-label="Search prompts" className="p-2 rounded-full hover:bg-accent transition-colors">
           <Search className="w-5 h-5" />
         </button>
         
         {user ? (
           <div className="flex items-center gap-3">
-            <Link href="/create">
+            <Link href="/prompts/new">
               <button className="hidden sm:flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
                 <Plus className="w-4 h-4" />
                 <span>New Prompt</span>

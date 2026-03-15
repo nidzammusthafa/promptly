@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Sparkles, ArrowRight, Zap, Image as ImageIcon, MessageSquare, Terminal } from "lucide-react";
 import Link from "next/link";
 

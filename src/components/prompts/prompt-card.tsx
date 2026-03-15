@@ -1,7 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Copy, Heart, MoreHorizontal } from "lucide-react";
+import { Copy, Heart, Bookmark, MoreHorizontal } from "lucide-react";
+import { toggleLike, toggleBookmark } from "@/lib/actions/social";
+import { toast } from "sonner";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 interface PromptCardProps {
   prompt: {
@@ -10,12 +14,76 @@ interface PromptCardProps {
     content: string;
     category: string;
     username: string;
-    likes: number;
+    likesCount: number;
+    bookmarksCount: number;
+    isLiked: boolean;
+    isBookmarked: boolean;
     createdAt: string;
   };
 }
 
 export function PromptCard({ prompt }: PromptCardProps) {
+  const [likes, setLikes] = useState(prompt.likesCount);
+  const [isLiked, setIsLiked] = useState(prompt.isLiked);
+  const [isBookmarked, setIsBookmarked] = useState(prompt.isBookmarked);
+  const [isLiking, setIsLiking] = useState(false);
+  const [isBookmarking, setIsBookmarking] = useState(false);
+
+  const handleLike = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (isLiking) return;
+
+    // Optimistic UI
+    const newLiked = !isLiked;
+    setIsLiked(newLiked);
+    setLikes(prev => newLiked ? prev + 1 : prev - 1);
+    setIsLiking(true);
+
+    try {
+      const result = await toggleLike(prompt.id);
+      if (!result.success) {
+        // Rollback
+        setIsLiked(!newLiked);
+        setLikes(prev => !newLiked ? prev + 1 : prev - 1);
+      }
+    } catch {
+      toast.error("Failed to like prompt. Are you signed in?");
+      // Rollback
+      setIsLiked(!newLiked);
+      setLikes(prev => !newLiked ? prev + 1 : prev - 1);
+    } finally {
+      setIsLiking(false);
+    }
+  };
+
+  const handleBookmark = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (isBookmarking) return;
+
+    setIsBookmarked(!isBookmarked);
+    setIsBookmarking(true);
+
+    try {
+      const result = await toggleBookmark(prompt.id);
+      if (!result.success) {
+        setIsBookmarked(!isBookmarked);
+      } else {
+        toast.success(result.bookmarked ? "Saved to bookmarks" : "Removed from bookmarks");
+      }
+    } catch {
+      toast.error("Failed to save. Are you signed in?");
+      setIsBookmarked(!isBookmarked);
+    } finally {
+      setIsBookmarking(false);
+    }
+  };
+
+  const copyToClipboard = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigator.clipboard.writeText(prompt.content);
+    toast.success("Prompt copied to clipboard!");
+  };
+
   return (
     <motion.div
       layout
@@ -29,12 +97,25 @@ export function PromptCard({ prompt }: PromptCardProps) {
           <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
             {prompt.category}
           </span>
-          <button
-            aria-label="More options"
-            className="text-muted-foreground hover:text-foreground transition-colors p-1"
-          >
-            <MoreHorizontal className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              onClick={handleBookmark}
+              disabled={isBookmarking}
+              aria-label={isBookmarked ? "Remove from bookmarks" : "Add to bookmarks"}
+              className={cn(
+                "p-2 rounded-full transition-all active:scale-90",
+                isBookmarked ? "text-primary bg-primary/10" : "text-muted-foreground hover:bg-accent"
+              )}
+            >
+              <Bookmark className={cn("w-4 h-4", isBookmarked && "fill-current")} />
+            </button>
+            <button
+              aria-label="More options"
+              className="text-muted-foreground hover:text-foreground transition-colors p-2 rounded-full hover:bg-accent"
+            >
+              <MoreHorizontal className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <h3 className="text-lg font-bold mb-2 line-clamp-1 group-hover:text-primary transition-colors">
@@ -55,14 +136,22 @@ export function PromptCard({ prompt }: PromptCardProps) {
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <button className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-destructive transition-colors">
-              <Heart className="w-4 h-4" />
-              <span>{prompt.likes}</span>
+          <div className="flex items-center gap-2">
+            <button 
+              onClick={handleLike}
+              disabled={isLiking}
+              className={cn(
+                "flex items-center gap-1.5 text-xs transition-colors p-2 rounded-full hover:bg-destructive/10",
+                isLiked ? "text-destructive" : "text-muted-foreground hover:text-destructive"
+              )}
+            >
+              <Heart className={cn("w-4 h-4", isLiked && "fill-current")} />
+              <span className="font-medium">{likes}</span>
             </button>
             <button
+              onClick={copyToClipboard}
               aria-label="Copy prompt"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all active:scale-90"
             >
               <Copy className="w-4 h-4" />
             </button>

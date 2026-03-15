@@ -102,6 +102,14 @@
 /* Premium Animations */
 @layer utilities {
   .glass {
-    @apply bg-background/60 backdrop-blur-md border border-white/10;
+    @apply bg-background/60 backdrop-blur-xl border border-border/40;
+  }
+  
+  .glass-darker {
+    @apply bg-background/80 backdrop-blur-2xl border border-border/50;
+  }
+  
+  .glass-card {
+    @apply bg-card/40 backdrop-blur-md border border-border/30 hover:bg-card/60 transition-all duration-300;
   }
 }

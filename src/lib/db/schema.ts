@@ -20,6 +20,7 @@ export const categories = sqliteTable("categories", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   slug: text("slug").notNull().unique(),
+  description: text("description"),
   icon: text("icon"), // Lucide icon name or emoji
 });
 
@@ -46,6 +47,19 @@ export const likes = sqliteTable("likes", {
   promptId: text("prompt_id")
     .notNull()
     .references(() => prompts.id),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull().defaultNow(),
+}, (table) => ({
+  pk: primaryKey({ columns: [table.userId, table.promptId] }),
+}));
+
+export const bookmarks = sqliteTable("bookmarks", {
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id),
+  promptId: text("prompt_id")
+    .notNull()
+    .references(() => prompts.id),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull().defaultNow(),
 }, (table) => ({
   pk: primaryKey({ columns: [table.userId, table.promptId] }),
 }));

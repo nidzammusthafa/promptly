@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1773484340764,
+      "tag": "0000_ambitious_next_avengers",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1773487585443,
+      "tag": "0001_peaceful_red_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1773537499871,
+      "tag": "0002_sweet_starbolt",
+      "breakpoints": true
+    }
+  ]
+}
