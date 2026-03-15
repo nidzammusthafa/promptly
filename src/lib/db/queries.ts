@@ -85,6 +85,7 @@ export async function getPromptsWithSocial({
       description: prompts.description,
       category: categories.name,
       username: users.username,
+      authorAvatar: users.avatarUrl,
       likesCount: sql<number>`coalesce(${likesCountSub.count}, 0)`,
       bookmarksCount: sql<number>`coalesce(${bookmarksCountSub.count}, 0)`,
       isLiked: userLikedSub ? sql<boolean>`coalesce(${userLikedSub.isLiked}, 0)` : sql<boolean>`0`,

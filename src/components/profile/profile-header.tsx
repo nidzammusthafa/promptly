@@ -7,6 +7,8 @@ interface ProfileHeaderProps {
   user: {
     username: string;
     createdAt: Date;
+    bio?: string | null;
+    avatarUrl?: string | null;
   };
   stats: {
     totalPrompts: number;
@@ -26,16 +28,24 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
       {/* Background Glow */}
       <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="relative flex flex-col md:flex-row items-center md:items-end gap-8 pb-8 border-b border-border/40">
+      <div className="relative flex flex-col md:flex-row items-center md:items-start gap-8 pb-8 border-b border-border/40">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="w-32 h-32 rounded-3xl glass-card flex items-center justify-center border-2 border-primary/20 bg-linear-to-br from-primary/10 to-transparent"
+          className="w-32 h-32 rounded-3xl glass-card flex items-center justify-center border-2 border-primary/20 bg-linear-to-br from-primary/10 to-transparent overflow-hidden shrink-0"
         >
-          <User className="w-16 h-16 text-primary" />
+          {user.avatarUrl ? (
+            <img 
+              src={user.avatarUrl} 
+              alt={user.username} 
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <User className="w-16 h-16 text-primary" />
+          )}
         </motion.div>
 
-        <div className="flex-1 text-center md:text-left">
+        <div className="flex-1 text-center md:text-left pt-2">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -44,9 +54,16 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider mb-4">
               AI Engineer
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight outfit mb-4">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight font-heading mb-4">
               {user.username}
             </h1>
+            
+            {user.bio && (
+              <p className="text-muted-foreground text-lg mb-4 max-w-xl">
+                {user.bio}
+              </p>
+            )}
+
             <div className="flex items-center justify-center md:justify-start gap-4 text-muted-foreground text-sm">
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />

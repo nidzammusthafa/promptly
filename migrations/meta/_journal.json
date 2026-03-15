@@ -22,6 +22,13 @@
       "when": 1773537499871,
       "tag": "0002_sweet_starbolt",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1773539837765,
+      "tag": "0003_gigantic_shen",
+      "breakpoints": true
     }
   ]
 }

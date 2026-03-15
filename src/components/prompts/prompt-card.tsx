@@ -12,8 +12,10 @@ interface PromptCardProps {
     id: string;
     title: string;
     content: string;
+    description: string | null;
     category: string;
     username: string;
+    authorAvatar: string | null;
     likesCount: number;
     bookmarksCount: number;
     isLiked: boolean;
@@ -118,7 +120,7 @@ export function PromptCard({ prompt }: PromptCardProps) {
           </div>
         </div>
 
-        <h3 className="text-lg font-bold mb-2 line-clamp-1 group-hover:text-primary transition-colors">
+        <h3 className="text-lg font-bold mb-2 line-clamp-1 group-hover:text-primary transition-colors font-heading">
           {prompt.title}
         </h3>
 
@@ -128,8 +130,18 @@ export function PromptCard({ prompt }: PromptCardProps) {
 
         <div className="flex items-center justify-between mt-auto">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-[10px] font-bold">
-              {prompt.username.charAt(0)}
+            <div className="w-8 h-8 rounded-full glass-card border border-primary/20 flex items-center justify-center overflow-hidden shrink-0">
+              {prompt.authorAvatar ? (
+                <img 
+                  src={prompt.authorAvatar} 
+                  alt={prompt.username} 
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-[10px] font-bold text-primary">
+                  {prompt.username.charAt(0).toUpperCase()}
+                </span>
+              )}
             </div>
             <span className="text-xs font-semibold text-foreground/80">
               {prompt.username}
